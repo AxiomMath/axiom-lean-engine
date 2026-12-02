@@ -5,6 +5,16 @@ This module provides utilities for string manipulation, on top of AXLE core tran
 
 import re
 
+_TOKEN = re.compile(
+    r"""
+    r(\#*)".*?"\1
+    | '(?:\\(?:[\\"'rnt]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})|[^\\'])'
+    | «[^»]*»
+    | [^\W\d][\w'!?]*
+    """,
+    re.VERBOSE | re.DOTALL,
+)
+
 
 def remove_comments(
     code: str,
@@ -22,7 +32,6 @@ def remove_comments(
     state = OUT
     block_depth = 0
     keep_block = False
-    string_delim = ""
     i, n = 0, len(code)
     result = []
 
@@ -32,9 +41,12 @@ def remove_comments(
         ch = code[i]
 
         if state == OUT:
-            if ch in ('"', "'"):
+            token = _TOKEN.match(code, i)
+            if token:
+                result.append(token.group())
+                i = token.end()
+            elif ch == '"':
                 state = STRING
-                string_delim = ch
                 result.append(ch)
                 i += 1
             elif three == "/--":
@@ -71,7 +83,7 @@ def remove_comments(
                 # Escape sequence - include next char and skip it
                 result.append(code[i + 1])
                 i += 2
-            elif ch == string_delim:
+            elif ch == '"':
                 state = OUT
                 i += 1
             else:

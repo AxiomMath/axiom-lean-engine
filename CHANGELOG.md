@@ -10,6 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Releases]
 
+## v1.10.0 - December 2, 2026
+
+This update adds the ClusterAlgebras and Stacks environments and addresses several user-reported bugs.
+
+### Added
+- Added [ClusterAlgebras](https://github.com/AxiomMath/ClusterAlgebras) (4.35.0) and [Stacks](https://github.com/AxiomMath/Stacks) (4.35.0) environments.
+
+### Changed
+- `extract_decls` and `extract_theorems` now copy fewer unused empty `namespace` blocks into each document's `content`.
+
+### Fixed
+- `extract_theorems`, `extract_decls` and `disprove` now handle much more deeply nested statements before they fail with "maximum recursion depth has been reached".
+- `disprove` no longer stops the whole request when one of its tactics reaches the recursion limit, and tries the next tactic instead.
+- `remove_comments()` no longer misreads primes in names (like `h'`) and raw strings, which kept comments or cut off code. Thanks to @JeetuSK0808 for the report!
+- `have2lemma` and `sorry2lemma` no longer repeat the enclosing namespace in the names of the lemmas they write (for example, `lemma Foo.t.h` inside `namespace Foo`). Thanks to @cherylaurelia for the report!
+- `have2lemma` and `sorry2lemma` no longer redeclare universes from the enclosing scope, and add `omit ... in` to extracted lemmas when the scope uses `include`. Both problems caused output that did not compile. Thanks to @cherylaurelia for the report!
+- `normalize` no longer turns `variable ... in` and other `... in` commands that do not start with `open` into file-wide commands, which could change later theorem statements.
+- `check` and `normalize` no longer add a trailing newline to content that already ends with one, so running `normalize` on its own output leaves the file unchanged. Thanks to @Mohith26 for the report!
+
 ## v1.9.1 - November 18, 2026
 
 This is a minor update adding Lean 4.36.0 and a `nested_proofs` option to `theorem2sorry`.
@@ -20,6 +39,8 @@ This is a minor update adding Lean 4.36.0 and a `nested_proofs` option to `theor
 
 ### Changed
 - The `environment` field is now case-insensitive.
+- Updated the CSLib environment to Lean 4.36.0.
+- Updated the Physlib environment to Lean 4.35.0.
 - `disprove` and `simplify_theorems` (with `remove_unused_tactics`) now return a warning in `tool_messages` when the file does not import a required library (Plausible and Mathlib's unused-tactic linter, respectively). Previously, the work was skipped silently.
 - `run_env_linters` now returns a warning in `tool_messages` when the file does not import Batteries. Previously, it reported that all linting checks passed.
 - On Lean 4.36.0 and later, `repair_proofs` and `disprove` may have poorer results with library suggestion tactics (such as `grind +suggestions`) if the file does not import `Lean.LibrarySuggestions.Default`. They now return a warning in `tool_messages` when this occurs.

@@ -27,6 +27,34 @@ def test_remove_comments_handles_escaped_quotes() -> None:
     assert "comment" not in result
 
 
+def test_remove_comments_after_primed_names() -> None:
+    """A prime in a name should not start a character literal."""
+    code = "theorem t (h' : a = b) : True := trivial -- c1\n#check 1 -- c2\n"
+    result = remove_comments(code)
+    assert result == "theorem t (h' : a = b) : True := trivial \n#check 1 \n"
+
+
+def test_remove_comments_keeps_apostrophe_in_string_after_primed_name() -> None:
+    """A string after a primed name should be kept whole."""
+    code = "example (h' : s = \"it's -- fine\") : True := trivial -- c\n"
+    result = remove_comments(code)
+    assert result == "example (h' : s = \"it's -- fine\") : True := trivial \n"
+
+
+def test_remove_comments_char_literals() -> None:
+    """Character literals should be kept and should not open a string."""
+    code = "def q := ['\"', '\\'', '-', '\\n'] -- c\n"
+    result = remove_comments(code)
+    assert result == "def q := ['\"', '\\'', '-', '\\n'] \n"
+
+
+def test_remove_comments_raw_strings() -> None:
+    """Raw strings have no escapes and can contain quotes when delimited by #."""
+    code = 'def p := r"C:\\" -- c1\ndef q := r#"say "hi" -- not"# -- c2\n'
+    result = remove_comments(code)
+    assert result == 'def p := r"C:\\" \ndef q := r#"say "hi" -- not"# \n'
+
+
 def test_remove_comments_mixed_doc_types() -> None:
     """Both module docs and docstrings can be selectively kept."""
     code = "/-! module doc -/\n/-- docstring -/\n/- regular comment -/\ndef x := 1"

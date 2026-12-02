@@ -7,6 +7,13 @@ Homepage: https://axle.axiommath.ai/
 ## Recent Announcements
 
 <details open>
+<summary><strong>December 2, 2026 - v1.10.0</strong></summary>
+
+This update adds the ClusterAlgebras and Stacks environments and addresses several user-reported bugs. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
+
+<details>
 <summary><strong>November 18, 2026 - v1.9.1</strong></summary>
 
 This is a minor update adding Lean 4.36.0 and a `nested_proofs` option to `theorem2sorry`. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
@@ -31,13 +38,6 @@ This update ships the `insert_sorries` repair to `repair_proofs` and allows unqu
 <summary><strong>August 12, 2026 - v1.7.0</strong></summary>
 
 This update reworks how global Lean options are handled in the (new) `global_options`, `delab_options`, `mathlib_options`, and `verbosity` fields. It also comes with new machine-readable docs endpoints under [`/v1/docs`](https://axle.axiommath.ai/v1/docs), which the MCP server uses to pull instructions for tools before using them. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
-
-</details>
-
-<details>
-<summary><strong>July 29, 2026 - v1.6.0</strong></summary>
-
-This update ships three sets of features. First, a new tool, [`extract_proof_states`](https://axle.axiommath.ai/v1/docs/tools/extract_proof_states), for proof state analysis in bulk. Second, better support for "find-the-answer"-style problems, e.g. problems where the candidate solution must provide an explicit answer in addition to the formal proof; you can read more about such problems [here](https://axle.axiommath.ai/v1/docs/tools/verify_proof#find-the-answer-problems). Third, various fine-tuned efficiency improvements that customize elaboration to skip unnecessary work. Most users can ignore these settings, but instructions are available on the [troubleshooting page](https://axle.axiommath.ai/v1/docs/tools/troubleshooting/#slow-lean-execution). See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
 
 </details>
 
@@ -67,6 +67,13 @@ To cite AXLE, please cite the [technical report](https://arxiv.org/abs/2606.2644
 ```
 
 ## Past Announcements
+
+<details>
+<summary><strong>July 29, 2026 - v1.6.0</strong></summary>
+
+This update ships three sets of features. First, a new tool, [`extract_proof_states`](https://axle.axiommath.ai/v1/docs/tools/extract_proof_states), for proof state analysis in bulk. Second, better support for "find-the-answer"-style problems, e.g. problems where the candidate solution must provide an explicit answer in addition to the formal proof; you can read more about such problems [here](https://axle.axiommath.ai/v1/docs/tools/verify_proof#find-the-answer-problems). Third, various fine-tuned efficiency improvements that customize elaboration to skip unnecessary work. Most users can ignore these settings, but instructions are available on the [troubleshooting page](https://axle.axiommath.ai/v1/docs/tools/troubleshooting/#slow-lean-execution). See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
 
 <details>
 <summary><strong>July 15, 2026 - v1.5.0</strong></summary>
