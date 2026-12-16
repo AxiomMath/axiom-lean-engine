@@ -10,6 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Releases]
 
+## v1.10.1 - December 16, 2026
+
+This is a minor update adding Lean 4.37.0 and updating the CSLib and Physlib environments.
+
+### Added
+- Added Lean 4.37.0.
+
+### Changed
+- Updated the CSLib environment to Lean 4.37.0.
+- Updated the Physlib environment to Lean 4.36.0.
+- The environment dropdown on the web UI now shows the Lean toolchain of each repository environment, for example `stacks (Lean 4.35.0)`. Environment toolchains may be updated before the updates are announced in the changelog.
+
 ## v1.10.0 - December 2, 2026
 
 This update adds the ClusterAlgebras and Stacks environments and addresses several user-reported bugs.
