@@ -160,7 +160,7 @@ Each document in the `documents` dictionary contains:
     Incomplete for theorems when `elaborate_proofs=false` — use with caution.
 
 ??? "`heartbeats` · int · Heartbeats consumed elaborating the command"
-    Lean heartbeats consumed while elaborating this command.
+    Lean heartbeats consumed while elaborating this command. On Lean 4.38 and later, excludes kernel type checking (for example `decide +kernel`); use `wall_ms` for it.
 
     Incomplete for theorems when `elaborate_proofs=false` — use with caution.
 

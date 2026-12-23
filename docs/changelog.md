@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Releases]
 
+## v1.10.2 - December 23, 2026
+
+This is a minor update replacing Lean 4.37.0 with Lean 4.37.1 and fixing how `verify_proof` handles axioms in `module` files.
+
+### Changed
+- Replaced Lean 4.37.0 with Lean 4.37.1.
+
+### Fixed
+- `verify_proof` now rejects axioms hidden behind private imports in `module` files. Before, `allow_statement_axioms` and `allow_bv_decide` could exempt them.
+
 ## v1.10.1 - December 16, 2026
 
 This is a minor update adding Lean 4.37.0 and updating the CSLib and Physlib environments.

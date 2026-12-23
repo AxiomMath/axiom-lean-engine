@@ -99,6 +99,7 @@ See the corresponding [Github issue](https://github.com/AxiomMath/axiom-lean-eng
 
     - **Lean 4.28.0 and below:** include `Lean.trustCompiler`, `Lean.ofReduceBool`, and `Lean.ofReduceNat`.
     - **Lean 4.29.0 and above:** `native_decide` axioms were reworked (see [here](https://github.com/leanprover/lean4/pull/12217)). Use glob patterns, e.g. `<theorem_name>._native.native_decide.*`, to allow all `native_decide`-related axioms for a given theorem.
+    - **Lean 4.38.0 and above:** Lean rejects `native_decide` unless the `trustEvalAsAxioms` option is set. Set it in the code, e.g. `set_option trustEvalAsAxioms true in` before the theorem, or in `global_options`. You must also permit the axioms as for Lean 4.29.0.
 
     **Note:** glob patterns do not defend against an adversary deliberately crafting malicious axioms with matching names, so we don't recommend using them with untrusted code.
 

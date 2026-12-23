@@ -7,6 +7,13 @@ Homepage: https://axle.axiommath.ai/
 ## Recent Announcements
 
 <details open>
+<summary><strong>December 23, 2026 - v1.10.2</strong></summary>
+
+This is a minor update replacing Lean 4.37.0 with Lean 4.37.1 and fixing how `verify_proof` handles axioms in `module` files. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
+
+<details>
 <summary><strong>December 16, 2026 - v1.10.1</strong></summary>
 
 This is a minor update adding Lean 4.37.0 and updating the CSLib and Physlib environments. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
@@ -31,13 +38,6 @@ This is a minor update adding Lean 4.36.0 and a `nested_proofs` option to `theor
 <summary><strong>October 14, 2026 - v1.9.0</strong></summary>
 
 This update adds new environments (CSLib, Physlib, and PrimeGapsLib) and introduces options to `extract_decls`, `simplify_theorems`, and `verify_proof` for faster, simpler, or more permissive usage. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
-
-</details>
-
-<details>
-<summary><strong>September 16, 2026 - v1.8.0</strong></summary>
-
-This update ships the `insert_sorries` repair to `repair_proofs` and allows unqualified names to be passed to the `names` field. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
 
 </details>
 
@@ -67,6 +67,13 @@ To cite AXLE, please cite the [technical report](https://arxiv.org/abs/2606.2644
 ```
 
 ## Past Announcements
+
+<details>
+<summary><strong>September 16, 2026 - v1.8.0</strong></summary>
+
+This update ships the `insert_sorries` repair to `repair_proofs` and allows unqualified names to be passed to the `names` field. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
 
 <details>
 <summary><strong>August 12, 2026 - v1.7.0</strong></summary>
