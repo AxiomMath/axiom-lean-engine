@@ -130,6 +130,7 @@ Each environment includes the following fields:
 | `lean_toolchain` | `str` | Lean toolchain version (e.g., `"leanprover/lean4:v4.26.0"`) |
 | `repo_url` | `str | null` | Git repository URL for custom environments |
 | `revision` | `str | null` | Git revision/commit hash for custom environments |
+| `tag` | `str | null` | Upstream tag at `revision`, when the environment is pinned to a tag |
 | `subdir` | `str | null` | Subdirectory within the repository |
 | `imports` | `str` | Default imports available (e.g., `"import Mathlib"`) |
 | `description` | `str` | Human-readable description |

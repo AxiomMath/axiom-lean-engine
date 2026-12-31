@@ -9,7 +9,7 @@ The [`axiom-axle-mcp`](https://pypi.org/project/axiom-axle-mcp/) package wraps A
 Supported clients include:
 
 - **Claude Code, Cursor, Windsurf, VS Code, Cline**, and other editors that speak MCP — point them at the `axiom-axle-mcp` package locally.
-- **Claude web, desktop, and mobile** — connect to the hosted server at `https://mcp.axiommath.ai/mcp` under Settings > Connectors.
+- **Claude web, desktop, and mobile** — connect to the hosted server at `https://mcp.axle.axiommath.ai/mcp` under Settings > Connectors.
 
 See the [PyPI page](https://pypi.org/project/axiom-axle-mcp/) for detailed installation and config instructions.
 

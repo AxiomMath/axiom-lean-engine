@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Releases]
 
+## v1.10.3 - December 30, 2026
+
+This update shows the upstream tag of library environments, such as Physlib's new `v4.37.1-mathlib-compatible` tag, and moves the hosted MCP server to a new URL.
+
+### Changed
+- The Physlib environment uses upstream's `v4.37.1-mathlib-compatible` tag instead of `v4.37.1`.
+- Environments pinned to an upstream tag include the tag in their metadata, as a `tag` field in `/v1/environments`, and show it in the web UI dropdown.
+- The hosted MCP server moved to `https://mcp.axle.axiommath.ai/mcp`. Support for the old URL (`https://mcp.axiommath.ai/mcp`) will be discontinued in coming weeks. To switch, remove the Axle connector and add it again with the new URL.
+
 ## v1.10.2 - December 23, 2026
 
 This is a minor update replacing Lean 4.37.0 with Lean 4.37.1 and fixing how `verify_proof` handles axioms in `module` files.

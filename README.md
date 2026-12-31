@@ -7,6 +7,13 @@ Homepage: https://axle.axiommath.ai/
 ## Recent Announcements
 
 <details open>
+<summary><strong>December 30, 2026 - v1.10.3</strong></summary>
+
+This update shows the upstream tag of library environments, such as Physlib's new `v4.37.1-mathlib-compatible` tag, and moves the hosted MCP server to a new URL. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
+
+<details>
 <summary><strong>December 23, 2026 - v1.10.2</strong></summary>
 
 This is a minor update replacing Lean 4.37.0 with Lean 4.37.1 and fixing how `verify_proof` handles axioms in `module` files. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
@@ -31,13 +38,6 @@ This update adds the ClusterAlgebras and Stacks environments and addresses sever
 <summary><strong>November 18, 2026 - v1.9.1</strong></summary>
 
 This is a minor update adding Lean 4.36.0 and a `nested_proofs` option to `theorem2sorry`. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
-
-</details>
-
-<details>
-<summary><strong>October 14, 2026 - v1.9.0</strong></summary>
-
-This update adds new environments (CSLib, Physlib, and PrimeGapsLib) and introduces options to `extract_decls`, `simplify_theorems`, and `verify_proof` for faster, simpler, or more permissive usage. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
 
 </details>
 
@@ -67,6 +67,13 @@ To cite AXLE, please cite the [technical report](https://arxiv.org/abs/2606.2644
 ```
 
 ## Past Announcements
+
+<details>
+<summary><strong>October 14, 2026 - v1.9.0</strong></summary>
+
+This update adds new environments (CSLib, Physlib, and PrimeGapsLib) and introduces options to `extract_decls`, `simplify_theorems`, and `verify_proof` for faster, simpler, or more permissive usage. See the [changelog](https://axle.axiommath.ai/v1/docs/changelog/) for details.
+
+</details>
 
 <details>
 <summary><strong>September 16, 2026 - v1.8.0</strong></summary>
