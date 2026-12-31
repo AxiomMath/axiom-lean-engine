@@ -28,7 +28,7 @@ def read_file_or_stdin(path: str) -> str:
     """Read content from file path or stdin if path is '-'."""
     if path == "-":
         return sys.stdin.read()
-    return Path(path).read_text()
+    return Path(path).read_text(encoding="utf-8")
 
 
 def parse_list(value: str | None) -> list[str] | None:
@@ -237,7 +237,7 @@ def build_request_kwargs(
             if hasattr(args, file_flag_attr) and getattr(args, file_flag_attr):
                 file_path = getattr(args, file_flag_attr)
                 try:
-                    with open(file_path) as f:
+                    with open(file_path, encoding="utf-8") as f:
                         kwargs[name] = json.load(f)
                 except FileNotFoundError:
                     raise SystemExit(f"Error: File not found: {file_path}")
@@ -352,7 +352,7 @@ def handle_multiple_files_output(
         else:
             fpath = os.path.join(output_dir, name)
             file_content = doc
-        with open(fpath, "w") as f:
+        with open(fpath, "w", encoding="utf-8") as f:
             f.write(file_content)
         sys.stderr.write(f"Wrote {fpath}\n")
 
@@ -399,7 +399,7 @@ async def run_command(args: argparse.Namespace) -> int:
 
         # Write to file or stdout
         if hasattr(args, "output") and args.output:
-            Path(args.output).write_text(output)
+            Path(args.output).write_text(output, encoding="utf-8")
             print(f"Output written to {args.output}", file=sys.stderr)
         else:
             if mode == "lean_stdout":
